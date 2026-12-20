@@ -3,7 +3,9 @@
  "app": {
   "kicker": "سوق",
   "title": "عكاظ",
-  "showStats": true
+  "showStats": true,
+  "footer": "",
+  "menuCols": 1
  },
  "theme": {
   "stage": "#2a1a10",
@@ -22,7 +24,10 @@
   "font": "Cairo",
   "fontTitle": "Cairo",
   "planks": true,
-  "customCss": ""
+  "customCss": "",
+  "radius": 6,
+  "btnScale": 1,
+  "logoScale": 1
  },
  "home": [
   {
@@ -190,6 +195,15 @@
    "pick": "اختر الباقة",
    "total": "المبلغ"
   },
-  "syriatel": "0980987721"
+  "syriatel": "0980987721",
+  "barPos": "tl"
+ },
+ "notes": {
+  "home": "",
+  "setup": "",
+  "board": "",
+  "q": "",
+  "end": "",
+  "rules": ""
  }
 }
