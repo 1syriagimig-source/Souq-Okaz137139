@@ -1,5 +1,6 @@
 {
  "app": {
+  "showStats": false,
   "footer": "فرجينا ثقافتك"
  },
  "theme": {
@@ -16,12 +17,20 @@
   "mute": "#a9bcd2",
   "red": "#d9564a",
   "teal": "#3fbf9a",
-  "font": "Noto Naskh Arabic",
+  "font": "Amiri",
+  "fontTitle": "Amiri",
   "radius": 23,
   "btnScale": 0.95,
   "logoScale": 0.85
  },
  "home": [
+  {
+   "id": "b-mine",
+   "type": "text",
+   "label": "أسئلتي ومقاطعي الصوتية",
+   "style": "ghost",
+   "visible": false
+  },
   {
    "id": "b-start",
    "type": "start",
@@ -30,13 +39,6 @@
    "visible": true,
    "bg": "#701616",
    "fg": "#ffffff"
-  },
-  {
-   "id": "b-mine",
-   "type": "mine",
-   "label": "أسئلتي ومقاطعي الصوتية",
-   "style": "ghost",
-   "visible": false
   },
   {
    "id": "b-sfx",
@@ -55,5 +57,8 @@
  ],
  "game": {
   "maxCats": 10
+ },
+ "labels": {
+  "diff3": "صعب "
  }
 }
