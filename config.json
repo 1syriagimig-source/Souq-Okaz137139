@@ -21,7 +21,7 @@
   "fontTitle": "Amiri",
   "radius": 23,
   "btnScale": 0.95,
-  "logoScale": 0.85
+  "logoScale": 0.8
  },
  "home": [
   {
@@ -60,5 +60,8 @@
  },
  "labels": {
   "diff3": "صعب "
+ },
+ "shop": {
+  "barPos": "tr"
  }
 }
