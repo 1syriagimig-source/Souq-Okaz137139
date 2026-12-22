@@ -278,6 +278,8 @@ video.qmedia{background:#000}
 details.secbox{border-radius:18px;padding-top:6px}
 details.secbox>summary{justify-content:center;position:relative}
 details.secbox>summary .sc{position:absolute;inset-inline-start:12px}
+.qyt{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;margin:8px auto;background:#000}.qyt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.qyt .ymask{position:absolute;top:0;left:0;right:0;height:19%;background:#1a0f08;z-index:2}.qyt.s{aspect-ratio:auto;height:70px;overflow:hidden}.qyt.s iframe{top:auto;bottom:0;height:320px}.qyt.open .ymask{display:none}.qyt.s.open{height:auto;aspect-ratio:16/9;overflow:visible}.qyt.s.open iframe{height:100%;top:0}
 </style>
 
 
@@ -760,7 +762,7 @@ function buildCats(){
   CATS.push({id:'audio',name:'اسمع وخمّن',sec:'s_mine',kind:'audio'});
   CATS.push({id:'mine',name:'أسئلتنا',sec:'s_mine',kind:'mine',count:m.mine||0});
 }
-function pend(x){return typeof x[3]==='string'&&/^[a-z]\|\s*$/.test(x[3])}
+function pend(x){return typeof x[3]==='string'&&/^[a-z]+\|\s*$/.test(x[3])}
 function ready(c){
   if(c.kind!=='bank')return true;
   const n=[0,0,0,0];c.q.forEach(x=>{if(!pend(x))n[x[0]]++});mine.forEach(x=>{if(x.c===c.id)n[+x.l||1]++});
@@ -908,6 +910,8 @@ function buildMedia(d){
   if(!d.m)return null;
   const i=String(d.m).indexOf('|');if(i<1)return null;
   const t=d.m.slice(0,i),u=mediaURL(d.m.slice(i+1));if(!u)return null;
+  if(t==='y'||t==='ys'){const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)||(/^[\w-]{11}$/.test(u)?[0,u]:null);if(!m)return null;const t0=(u.match(/[?&](?:t|start)=(\d+)/)||[])[1],e0=(u.match(/[?&]end=(\d+)/)||[])[1];
+    const w=document.createElement('div');w.className='qmedia qyt'+(t==='ys'?' s':'');if(t==='y'){const mk=document.createElement('div');mk.className='ymask';w.appendChild(mk)}const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&playsinline=1'+(t0?'&start='+t0:'')+(e0?'&end='+e0:'');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='مقطع';f.loading='lazy';w.appendChild(f);return w}
   if(t==='a'){const a=document.createElement('audio');a.className='qmedia';a.controls=true;a.preload='none';a.src=u;return a}
   if(t==='v'){const v=document.createElement('video');v.className='qmedia';v.controls=true;v.playsInline=true;v.preload='metadata';v.src=u;return v}
   if(t==='z'||t==='b'){
@@ -924,7 +928,7 @@ function renderQ(){
   if(d.big){const e=document.createElement('div');e.className='bigflag';e.textContent=d.big;e.setAttribute('role','img');e.setAttribute('aria-label','علم');card.appendChild(e)}
   const q=document.createElement('div');q.className='qtext';q.textContent=d.q;card.appendChild(q);
   if(!c.mel)c.mel=buildMedia(d);
-  if(c.mel){const z=c.mel.querySelector&&c.mel.querySelector('img')||null;if(c.mel.classList&&c.mel.classList.contains('mzoom')){const st=c.revealed?0:c.shown?1:2,t=c.mel.dataset.t;const img=c.mel.querySelector('img');if(t==='z')img.style.transform='scale('+[1,2.2,4.2][st]+')';else img.style.filter='blur('+[0,9,22][st]+'px)'}card.appendChild(c.mel)}
+  if(c.mel){const z=c.mel.querySelector&&c.mel.querySelector('img')||null;if(c.mel.classList&&c.mel.classList.contains('mzoom')){const st=c.revealed?0:c.shown?1:2,t=c.mel.dataset.t;const img=c.mel.querySelector('img');if(t==='z')img.style.transform='scale('+[1,2.2,4.2][st]+')';else img.style.filter='blur('+[0,9,22][st]+'px)'}if(c.mel.classList&&c.mel.classList.contains('qyt'))c.mel.classList.toggle('open',!!c.revealed);card.appendChild(c.mel)}
   $('#hintBox').hidden=!c.shown;if(c.shown)$('#hintBox').textContent=d.hint||makeHint(d.a);
   const ab=$('#ansBox');ab.hidden=!c.revealed;if(c.revealed)ab.innerHTML='<small>'+esc(L.answer)+'</small>'+esc(d.a);
   renderActs();updTimer();
