@@ -262,6 +262,22 @@ video.qmedia{background:#000}
 #dblAsk .dn{opacity:.85}
 .cicon{display:block;font-size:1.7rem;line-height:1;margin-bottom:4px;opacity:.85}
 .cimg{display:block;width:44px;height:44px;object-fit:cover;opacity:.8;margin:0 auto 4px;border-radius:6px}
+
+.cats{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:14px!important}
+.cwrap{position:relative;display:flex;flex-direction:column;min-width:0}
+.cwrap .chip{padding:0;gap:0;overflow:hidden;border-radius:12px;border:2px solid var(--edge3);background:var(--tile-lo);height:100%}
+.cwrap .chip[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dk)}
+.cart,.cimg{display:flex;align-items:center;justify-content:center;aspect-ratio:1/.95;width:100%;font-size:3.2rem;line-height:1;background:linear-gradient(160deg,hsl(var(--h,30) 55% 82%),hsl(calc(var(--h,30) + 30) 45% 68%));object-fit:cover;border-radius:0;margin:0;opacity:1}
+.cname{display:block;background:var(--gold-dk,#8a5a2b);color:#fff;font:700 .95rem/1.25 var(--f-ui);padding:.5em .4em;min-height:2.7em;display:flex;align-items:center;justify-content:center;text-align:center}
+.cwrap .chip[aria-pressed=true] .cname{background:var(--gold);color:#2a1608}
+.cbadge{position:absolute;top:-8px;inset-inline-start:6px;background:#c8542a;color:#fff;font:700 .72rem var(--f-ui);padding:.2em .6em;border-radius:6px;box-shadow:0 2px 0 #0004;white-space:nowrap;pointer-events:none}
+.cbadge.off{background:#6a5a4a}
+.cinfo{position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border-radius:50%;background:#2f7fd6;color:#fff;border:0;font:800 .85rem serif;font-style:italic;cursor:pointer;padding:0;line-height:24px;text-align:center}
+.cwrap.off{opacity:.5;filter:grayscale(.7)}
+.cwrap.off .chip{border-style:dashed}
+details.secbox{border-radius:18px;padding-top:6px}
+details.secbox>summary{justify-content:center;position:relative}
+details.secbox>summary .sc{position:absolute;inset-inline-start:12px}
 </style>
 
 
@@ -800,7 +816,20 @@ function updStats(){
   const total=CATS.filter(c=>c.kind==='bank').reduce((n,c)=>n+c.count,0);
   const el=$('#stats');el.hidden=CFG.app.showStats===false;el.textContent=fmt(total?L.stats:L.statsNoTotal,{total:total.toLocaleString('en-US'),cats:CATS.filter(c=>!(c.kind==='bank'&&!ready(c))).length});
 }
-function chipHTML(c){const lk=lockInfo(c);return '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+sel.has(c.id)+'"'+(lk?' disabled':'')+'>'+(c.img&&mediaURL(c.img)?'<img class="cimg" alt="" loading="lazy" src="'+esc(mediaURL(c.img))+'">':c.ic?'<span class="cicon" aria-hidden="true">'+esc(c.ic)+'</span>':'')+esc(c.name)+'<small>'+esc(lk||countLabel(c))+'</small></button>'}
+function gamesLeft(c){
+  if(c.kind!=='bank')return null;
+  const seen=new Set((store.get('sj_seen',{})[c.id])||[]),n=[0,0,0,0],t=[0,0,0,0];
+  c.q.forEach((x,i)=>{if(pend(x))return;t[x[0]]++;if(!seen.has('b'+i))n[x[0]]++});
+  let m=Math.min(n[1],n[2],n[3]);if(m<2)m=Math.min(t[1],t[2],t[3]);
+  return Math.floor(m/2);
+}
+function hue(id){let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return h%360}
+function chipHTML(c){
+  const lk=lockInfo(c),gl=gamesLeft(c),h=hue(c.id);
+  const art=c.img&&mediaURL(c.img)?'<img class="cimg" alt="" loading="lazy" src="'+esc(mediaURL(c.img))+'">':'<span class="cart" aria-hidden="true" style="--h:'+h+'">'+esc(c.ic||'❔')+'</span>';
+  const badge=lk?'<span class="cbadge off">'+esc(lk)+'</span>':gl!==null?'<span class="cbadge">باقي '+gl+' لعبة</span>':c.kind==='gen'?'<span class="cbadge">∞</span>':'';
+  return '<div class="cwrap'+(lk?' off':'')+'"><button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+sel.has(c.id)+'"'+(lk?' disabled':'')+'>'+art+'<span class="cname">'+esc(c.name)+'</span></button>'+badge+'<button type="button" class="cinfo" data-info="'+c.id+'" aria-label="معلومات عن '+esc(c.name)+'">i</button></div>';
+}
 let openSecs=new Set();
 addEventListener('input',e=>{if(e.target&&e.target.id==='catSearch')buildSetup()});
 function buildSetup(){
@@ -981,6 +1010,8 @@ async function loadMedia(){
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,[data-go]');if(!t)return;
+  if(t.dataset.info){const c=CATS.find(x=>x.id===t.dataset.info);if(c){const gl=gamesLeft(c),sc=(BANK.sections||[]).find(x=>x.id===c.sec);let d=document.getElementById('dblAsk');if(!d){d=document.createElement('div');d.id='dblAsk';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d)}
+    d.innerHTML='<div class="dbox"><div class="dt">'+esc(c.name)+'</div><div class="dn">'+(sc?esc(sc.name)+' · ':'')+(c.kind==='bank'?c.count+' سؤال':countLabel(c))+(gl!==null&&!lockInfo(c)?' · باقي '+gl+' لعبة':'')+'</div>'+(lockInfo(c)?'<div class="dn">هذا المجال قيد الإعداد وسيُفتح عند إضافة أسئلته.</div>':'<div class="dn">كل لعبة تأخذ ٦ أسئلة من هذا المجال بلا تكرار.</div>')+'<div class="row-btns"><button type="button" class="btn" data-dblclose="1">حسناً</button></div></div>';d.hidden=false;d.onclick=ev=>{if(ev.target===d||ev.target.closest('[data-dblclose]'))d.hidden=true}}return}
   if(t.dataset.act==='shop'){openShop('shop');return}
   if(t.dataset.page!==undefined){openPage(t.dataset.page);return}
   if(t.dataset.go){
