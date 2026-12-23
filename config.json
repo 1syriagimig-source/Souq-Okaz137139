@@ -1,6 +1,9 @@
 {
  "app": {
-  "showStats": false
+  "kicker": "كل ميلة",
+  "title": "عيلة",
+  "showStats": false,
+  "footer": ":made by\nAl_hasan company\n&\nE.H"
  },
  "theme": {
   "stage": "#e9dcc0",
@@ -16,7 +19,7 @@
   "mute": "#050404",
   "red": "#b8372b",
   "teal": "#1f8a6a",
-  "radius": 26,
-  "logoScale": 0.95
+  "radius": 18,
+  "logoScale": 0.5
  }
 }
