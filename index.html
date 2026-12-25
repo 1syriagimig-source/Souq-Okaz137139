@@ -241,41 +241,60 @@ video.qmedia{background:#000}
 .sfxrow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:var(--deep2);border:1px solid var(--edge2);padding:10px 12px}
 .sfxrow .row-btns{gap:8px}
 .rules li{margin-bottom:.5em}
-#intro{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 35%,#1f3453 0%,#0f1b2e 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
+#intro{--ib1:#1f3453;--ib2:#0f1b2e;--ig:#f0d78c;--igd:#a8892b;--ic:#eef3fa;--ir1:#2b4f7a;--ir2:#3f6fa3;--im:#f0d78c;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 35%,var(--ib1) 0%,var(--ib2) 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s}
 #intro[hidden]{display:none}
 #intro.out{opacity:0;pointer-events:none}
 #intro .stars{position:absolute;inset:0;width:100%;height:100%;animation:iTw 3s ease-in-out infinite alternate}
 @keyframes iTw{from{opacity:.4}to{opacity:1}}
 .iscene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .6s}
 .iscene.on{opacity:1}
-.ititle{display:flex;gap:.35em;align-items:baseline;font-size:clamp(3rem,16vw,7rem);font-weight:900;color:#f0d78c;text-shadow:0 0 30px rgba(240,215,140,.45),0 4px 0 #a8892b;direction:rtl;line-height:1.25}
-.ititle .k{font-size:.5em;color:#eef3fa;text-shadow:none}
-.ititle span{clip-path:inset(0 0 0 100%)}
-.s1.on .ititle .k{animation:iWipe .9s .3s cubic-bezier(.6,0,.2,1) forwards}
-.s1.on .ititle .t{animation:iWipe 1.3s 1s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes iWipe{to{clip-path:inset(0 0 0 0)}}
-.ipen{position:absolute;width:44px;height:44px;opacity:0;top:50%;right:20%;filter:drop-shadow(0 0 8px #f0d78c)}
-.s1.on .ipen{animation:iPen 2.4s .3s ease-in-out forwards}
-@keyframes iPen{0%{opacity:0;transform:translate(60px,-30px)}10%{opacity:1}45%{transform:translate(0,-20px) rotate(-10deg)}85%{opacity:1;transform:translate(-220px,10px) rotate(8deg)}100%{opacity:0;transform:translate(-260px,10px)}}
-.iline{width:0;height:3px;background:linear-gradient(90deg,transparent,#f0d78c,transparent);margin-top:.4rem}
-.s1.on .iline{animation:iLn 1.2s 2.1s ease-out forwards}
-@keyframes iLn{to{width:min(70vw,420px)}}
-.duel{width:min(92vw,520px)}
+.drag{position:relative;display:flex;align-items:center;direction:ltr;transform:translateX(120vw)}
+.s1.on .drag{animation:iWalk 3.6s cubic-bezier(.25,.6,.3,1) forwards}
+@keyframes iWalk{0%{transform:translateX(120vw)}85%{transform:translateX(-2vw)}100%{transform:translateX(0)}}
+.boy{width:110px;flex:none;overflow:visible}
+.boy .armf{}
+.rope{width:min(14vw,70px);height:30px;flex:none;margin-inline:-6px;margin-top:20px}
+.sign{flex:none;padding:12px 26px 6px;border:3px solid var(--igd);background:linear-gradient(180deg,var(--ib1),var(--ib2));box-shadow:0 8px 0 rgba(0,0,0,.35),0 0 34px rgba(240,215,140,.25);transform-origin:0 50%;text-align:center}
+.s1.on .sign{animation:iSign .6s ease-in-out 6 alternate,iSet .5s 3.5s ease-out forwards}
+@keyframes iSign{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg) translateY(-3px)}}
+@keyframes iSet{to{transform:rotate(0)}}
+.ititle{display:flex;gap:.3em;align-items:baseline;justify-content:center;font-size:clamp(2.2rem,11vw,5rem);font-weight:900;color:var(--ig);text-shadow:0 0 24px rgba(240,215,140,.4),0 3px 0 var(--igd);direction:rtl;line-height:1.2;white-space:nowrap}
+.ititle .k{font-size:.5em;color:var(--ic);text-shadow:none}
+.iline{width:0;height:3px;background:linear-gradient(90deg,transparent,var(--ig),transparent);margin:2px auto 4px}
+.s1.on .iline{animation:iLn 1s 3s ease-out forwards}
+@keyframes iLn{to{width:90%}}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+.s1.on .lf{animation:iLegA .42s ease-in-out 8 alternate}.s1.on .lb{animation:iLegB .42s ease-in-out 8 alternate}
+@keyframes iLegA{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes iLegB{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+.boy .torso,.boy .head{transform-box:fill-box;transform-origin:50% 100%}
+.s1.on .boy{animation:iBob .42s ease-in-out 8 alternate}
+@keyframes iBob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(-6deg)}}
+.dust{position:absolute;left:30px;bottom:-4px;display:flex;gap:10px}
+.dust u{width:14px;height:14px;border-radius:50%;background:rgba(238,243,250,.25);text-decoration:none;opacity:0}
+.s1.on .dust u{animation:iDust .9s ease-out 4}
+.dust u:nth-child(2){animation-delay:.2s!important}.dust u:nth-child(3){animation-delay:.4s!important}.dust u:nth-child(4){animation-delay:.6s!important}
+@keyframes iDust{0%{opacity:.7;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(40px,-16px) scale(2)}}
+.duel{width:min(94vw,540px)}
 .poet{transform-box:fill-box;transform-origin:50% 100%}
 .s2.on .pa{animation:iSw 1.4s ease-in-out infinite alternate}.s2.on .pb{animation:iSw 1.4s .7s ease-in-out infinite alternate}
-@keyframes iSw{to{transform:rotate(3deg) translateY(-3px)}}
-.spark{stroke-dashoffset:0;opacity:0}
+@keyframes iSw{to{transform:rotate(2.4deg) translateY(-3px)}}
+.poet .arm{transform-box:fill-box}
+.s2.on .pa .arm{transform-origin:0% 100%;animation:iArm 1s ease-in-out infinite alternate}.s2.on .pb .arm{transform-origin:100% 100%;animation:iArm 1s .5s ease-in-out infinite alternate}
+@keyframes iArm{to{transform:rotate(-10deg)}}
+.spark{opacity:0}
 .s2.on .s-a{animation:iSp 2.4s .5s linear infinite}.s2.on .s-b{animation:iSp 2.4s 1.7s linear infinite}
 @keyframes iSp{0%{opacity:0;stroke-dashoffset:60}20%{opacity:1}80%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
-.verse{position:absolute;font-size:clamp(1rem,4.4vw,1.5rem);color:#eef3fa;padding:6px 14px;border:1px solid #a8892b;background:rgba(15,27,46,.8);opacity:0;text-align:center;max-width:90vw}
-.va{top:calc(50% - 130px)}.vb{top:calc(50% + 125px)}
-.s2.on .va{animation:iV 1.8s .4s both}.s2.on .vb{animation:iV 1.8s 1.8s both}
+.verse{position:absolute;display:flex;flex-direction:column;gap:2px;font-size:clamp(1rem,4.2vw,1.45rem);color:var(--ic);padding:6px 14px;border:1px solid var(--igd);background:rgba(15,27,46,.85);opacity:0;text-align:center;max-width:92vw;line-height:1.5}
+.verse small{font-size:.62em;color:var(--ig)}
+.va{top:calc(50% - 170px)}.vb{top:calc(50% + 130px)}
+.s2.on .va{animation:iV 2.2s .4s both}.s2.on .vb{animation:iV 2.2s 2.2s both}
 @keyframes iV{0%{opacity:0;transform:translateY(12px)}20%,100%{opacity:1;transform:none}}
-.iframe{position:absolute;left:50%;top:50%;width:300px;height:200px;border:3px solid #c9a24a;background:#0f1b2e;transform:translate(-50%,-50%) scale(0);opacity:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(240,215,140,.3)}
+.iframe{position:absolute;left:50%;top:50%;width:300px;height:200px;border:3px solid var(--igd);background:var(--ib2);transform:translate(-50%,-50%) scale(0);opacity:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(240,215,140,.3)}
 .iframe.on{animation:iGrow 1.6s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes iGrow{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}35%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) scale(9);border-width:1px}}
-.ifin{text-align:center;color:#f0d78c;font-weight:800;font-size:1.4rem}.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.ig i{height:22px;background:#2b4f7a;border:1px solid #c9a24a}
-#iSkip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;background:transparent;border:1px solid #a8892b;color:#f0d78c;padding:6px 14px;font:inherit;cursor:pointer}
+.ifin{text-align:center;color:var(--ig);font-weight:800;font-size:1.4rem}.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.ig i{height:22px;background:var(--ir1);border:1px solid var(--igd)}
+#iSkip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;background:transparent;border:1px solid var(--igd);color:var(--ig);padding:6px 14px;font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important}}
 
 .hv-h{margin:0;color:var(--gold)}
@@ -321,7 +340,14 @@ video.qmedia{background:#000}
 .sc.on .conf u{animation:hvFall 2.4s linear infinite}
 .conf u:nth-child(1){left:10%}.conf u:nth-child(2){left:26%;animation-delay:.4s!important;background:#fff}.conf u:nth-child(3){left:42%;animation-delay:.9s!important}.conf u:nth-child(4){left:58%;animation-delay:.2s!important;background:#7fb1e8}.conf u:nth-child(5){left:74%;animation-delay:.7s!important}.conf u:nth-child(6){left:90%;animation-delay:1.2s!important;background:#fff}
 @keyframes hvFall{to{transform:translateY(240px) rotate(300deg)}}
-.hv-cap{text-align:center;font-size:1.05rem;min-height:2.6em}
+.hv-host{display:flex;align-items:flex-end;gap:10px;direction:rtl}
+.host{width:78px;flex:none}
+.hv-cap{position:relative;flex:1;min-width:0;font-size:1.05rem;line-height:1.6;min-height:4.2em;padding:10px 14px;border:2px solid var(--gold-dk);background:var(--deep);color:var(--cream,#eef3fa)}
+.hv-cap::before{content:"";position:absolute;right:-9px;bottom:16px;width:14px;height:14px;background:var(--deep);border-top:2px solid var(--gold-dk);border-right:2px solid var(--gold-dk);transform:rotate(45deg)}
+.host.talk .mouth{animation:hvMouth .22s ease-in-out infinite alternate}
+.host.talk .harm{transform-box:fill-box;transform-origin:0 100%;animation:hvWave .7s ease-in-out infinite alternate}
+@keyframes hvMouth{from{ry:1.5px}to{ry:5px}}
+@keyframes hvWave{to{transform:rotate(-14deg)}}
 .hv-ctl{display:flex;align-items:center;justify-content:center;gap:12px}
 .hv-dots{display:flex;gap:6px}.hv-dots i{width:10px;height:10px;border:1px solid var(--gold);display:block;cursor:pointer}.hv-dots i.on{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.hv *{animation:none!important}.hv .sc.on *{opacity:1!important}}
@@ -403,23 +429,58 @@ details.secbox>summary .sc{position:absolute;inset-inline-start:12px}
 </style>
 
 <div id="intro" aria-hidden="true" hidden>
-  <svg class="stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g fill="#f0d78c"><circle cx="40" cy="40" r="1.6"/><circle cx="120" cy="22" r="1.2"/><circle cx="210" cy="50" r="1.8"/><circle cx="300" cy="25" r="1.3"/><circle cx="360" cy="70" r="1.6"/><circle cx="70" cy="110" r="1.1"/><circle cx="340" cy="140" r="1.1"/><circle cx="170" cy="95" r="1"/></g></svg>
+  <svg class="stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g fill="var(--ig)"><circle cx="40" cy="40" r="1.6"/><circle cx="120" cy="22" r="1.2"/><circle cx="210" cy="50" r="1.8"/><circle cx="300" cy="25" r="1.3"/><circle cx="360" cy="70" r="1.6"/><circle cx="70" cy="110" r="1.1"/><circle cx="340" cy="140" r="1.1"/><circle cx="170" cy="95" r="1"/></g></svg>
   <div class="iscene s1">
-    <div class="ititle" id="iTitle"><span class="k" id="iK"></span><span class="t" id="iT"></span></div>
-    <svg class="ipen" viewBox="0 0 60 60"><path d="M6 54 L14 36 L46 4 L56 14 L24 46 Z" fill="#f0d78c" stroke="#a8892b" stroke-width="2"/><path d="M6 54 L14 36 L24 46 Z" fill="#0f1b2e"/></svg>
-    <div class="iline"></div>
+    <div class="drag" id="iDrag">
+      <svg class="boy" viewBox="0 0 120 170" aria-hidden="true">
+        <g class="shadow"><ellipse cx="60" cy="164" rx="34" ry="5" fill="#000" opacity=".25"/></g>
+        <g class="leg lb"><path d="M54 104 L48 150" stroke="#1b2c46" stroke-width="12" stroke-linecap="round"/><path d="M42 154 h16" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/></g>
+        <g class="leg lf"><path d="M66 104 L72 150" stroke="#243a5c" stroke-width="12" stroke-linecap="round"/><path d="M66 154 h16" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round"/></g>
+        <path class="torso" d="M40 108 Q42 66 60 62 Q80 66 82 108 Z" fill="var(--ir1)" stroke="var(--ig)" stroke-width="2"/>
+        <path d="M44 100 H78" stroke="var(--ig)" stroke-width="3"/>
+        <g class="head"><circle cx="60" cy="42" r="19" fill="#e6bd94"/><path d="M40 38 Q42 16 60 15 Q80 16 80 38 Q70 28 60 28 Q50 28 40 38Z" fill="#2a1d14"/><path d="M42 30 Q60 4 78 30 Q60 22 42 30Z" fill="var(--ig)"/><circle cx="53" cy="44" r="2.2" fill="#1b1209"/><circle cx="67" cy="44" r="2.2" fill="#1b1209"/><path d="M54 53 Q60 58 66 53" stroke="#9b5a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="49" cy="50" r="3" fill="#e58a7a" opacity=".5"/><circle cx="71" cy="50" r="3" fill="#e58a7a" opacity=".5"/></g>
+        <path class="armf" d="M74 74 Q100 82 112 96" stroke="#e6bd94" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="114" cy="98" r="6" fill="#e6bd94"/>
+      </svg>
+      <svg class="rope" viewBox="0 0 140 30" preserveAspectRatio="none"><path d="M0 14 Q70 34 140 12" fill="none" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="sign"><div class="ititle" id="iTitle"><span class="k" id="iK"></span><span class="t" id="iT"></span></div><div class="iline"></div></div>
+      <div class="dust"><u></u><u></u><u></u><u></u></div>
+    </div>
   </div>
   <div class="iscene s2">
-    <svg class="duel" viewBox="0 0 400 240">
-      <circle cx="320" cy="48" r="22" fill="#f0d78c" opacity=".9"/><circle cx="330" cy="42" r="20" fill="#0f1b2e"/>
-      <path d="M0 200 Q100 170 200 195 T400 185 V240 H0Z" fill="#1f3453"/>
-      <g class="poet pa"><circle cx="105" cy="120" r="14" fill="#eef3fa"/><path d="M89 114 Q105 92 121 114 Z" fill="#f0d78c"/><path d="M82 205 Q84 140 105 136 Q126 140 128 205Z" fill="#2b4f7a" stroke="#f0d78c" stroke-width="2"/><path class="arm" d="M120 150 L152 128" stroke="#eef3fa" stroke-width="7" stroke-linecap="round"/></g>
-      <g class="poet pb"><circle cx="295" cy="120" r="14" fill="#eef3fa"/><path d="M279 114 Q295 92 311 114 Z" fill="#c9a24a"/><path d="M272 205 Q274 140 295 136 Q316 140 318 205Z" fill="#3f6fa3" stroke="#f0d78c" stroke-width="2"/><path class="arm" d="M280 150 L248 128" stroke="#eef3fa" stroke-width="7" stroke-linecap="round"/></g>
-      <path class="spark s-a" d="M158 126 Q200 70 242 126" fill="none" stroke="#f0d78c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
-      <path class="spark s-b" d="M242 134 Q200 190 158 134" fill="none" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+    <svg class="duel" viewBox="0 0 400 250">
+      <circle cx="330" cy="46" r="22" fill="var(--im)" opacity=".92"/><circle cx="340" cy="40" r="20" fill="var(--ib2)"/>
+      <path d="M0 198 Q90 168 200 192 T400 182 V250 H0Z" fill="var(--ib1)"/>
+      <g opacity=".85"><path d="M14 196 L40 150 L66 196Z" fill="var(--ib2)" stroke="var(--igd)" stroke-width="1.5"/><path d="M372 200 V150" stroke="var(--igd)" stroke-width="4"/><path d="M372 152 q-22 -6 -30 8 M372 152 q22 -6 30 8 M372 152 q-10 -16 -22 -14 M372 152 q10 -16 22 -14" stroke="var(--ig)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g class="poet pa">
+        <path d="M78 218 Q76 150 106 142 Q136 150 134 218Z" fill="var(--ir1)" stroke="var(--ig)" stroke-width="2"/>
+        <path d="M92 188 H120" stroke="var(--ig)" stroke-width="3"/>
+        <path d="M88 150 Q106 164 124 150" stroke="var(--ig)" stroke-width="2.4" fill="none"/>
+        <circle cx="106" cy="122" r="16" fill="#e2b48a"/>
+        <path d="M88 118 Q90 98 106 96 Q124 98 124 118 L124 132 Q118 124 106 124 Q94 124 88 132Z" fill="#f4f1e8"/>
+        <path d="M89 112 Q106 104 123 112" stroke="#17202e" stroke-width="3.2" fill="none"/>
+        <circle cx="100" cy="123" r="1.8" fill="#1b1209"/><circle cx="112" cy="123" r="1.8" fill="#1b1209"/>
+        <path d="M95 131 Q106 144 117 131 Q106 136 95 131Z" fill="#2b2118"/>
+        <path class="arm" d="M122 156 Q146 140 164 118" stroke="#e2b48a" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M122 156 Q112 170 100 168" stroke="var(--ir1)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      </g>
+      <g class="poet pb">
+        <path d="M266 218 Q264 150 294 142 Q324 150 322 218Z" fill="var(--ir2)" stroke="var(--ig)" stroke-width="2"/>
+        <path d="M280 188 H308" stroke="var(--ig)" stroke-width="3"/>
+        <path d="M276 150 Q294 164 312 150" stroke="var(--ig)" stroke-width="2.4" fill="none"/>
+        <circle cx="294" cy="122" r="16" fill="#d3a07a"/>
+        <path d="M276 118 Q278 98 294 96 Q312 98 312 118 L312 132 Q306 124 294 124 Q282 124 276 132Z" fill="var(--ic)"/>
+        <path d="M277 112 Q294 104 311 112" stroke="#17202e" stroke-width="3.2" fill="none"/>
+        <circle cx="288" cy="123" r="1.8" fill="#1b1209"/><circle cx="300" cy="123" r="1.8" fill="#1b1209"/>
+        <path d="M283 131 Q294 140 305 131 Q294 134 283 131Z" fill="#2b2118"/>
+        <path class="arm" d="M278 156 Q254 140 236 118" stroke="#d3a07a" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M278 156 Q288 170 300 168" stroke="var(--ir2)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      </g>
+      <path class="spark s-a" d="M168 122 Q200 62 232 122" fill="none" stroke="var(--ig)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+      <path class="spark s-b" d="M232 130 Q200 186 168 130" fill="none" stroke="var(--ic)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
     </svg>
-    <div class="verse va">أنا ابنُ الكلامِ إذا ما نطقتُ</div>
-    <div class="verse vb">وأنتَ الصدى حينَ يأتي جوابي</div>
+    <div class="verse va"><small id="iW1"></small><span id="iV1"></span></div>
+    <div class="verse vb"><small id="iW2"></small><span id="iV2"></span></div>
   </div>
   <div class="iframe"><div class="ifin"><b id="iF1"></b><div class="ig"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
   <button type="button" id="iSkip">تخطّي</button>
@@ -585,7 +646,7 @@ details.secbox>summary .sc{position:absolute;inset-inline-start:12px}
       <div class="sc" data-i="4"><div class="dbl2"><span class="dx">×٢</span><span>تدبيل النقاط</span></div><div class="mini-board small"><i>٢٠٠</i><i class="pick">٤٠٠</i><i>٦٠٠</i></div><div class="plus">+٨٠٠</div></div>
       <div class="sc" data-i="5"><div class="trophy">🏆</div><div class="win">الفريق الفائز!</div><div class="conf"><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
     </div>
-    <div class="hv-cap" id="hvCap"></div>
+    <div class="hv-host"><svg class="host" viewBox="0 0 110 130" aria-hidden="true"><path d="M20 128 Q20 78 55 72 Q90 78 90 128Z" fill="var(--ir1,#2b4f7a)" stroke="var(--gold)" stroke-width="2"/><path d="M38 80 Q55 96 72 80" stroke="var(--gold)" stroke-width="2.4" fill="none"/><circle cx="55" cy="46" r="21" fill="#e2b48a"/><path d="M33 42 Q34 18 55 16 Q76 18 77 42 L77 58 Q70 48 55 48 Q40 48 33 58Z" fill="#f4f1e8"/><path d="M34 34 Q55 24 76 34" stroke="#17202e" stroke-width="4" fill="none"/><circle cx="47" cy="47" r="2.4" fill="#1b1209"/><circle cx="63" cy="47" r="2.4" fill="#1b1209"/><path d="M42 58 Q55 74 68 58 Q55 63 42 58Z" fill="#2b2118"/><ellipse class="mouth" cx="55" cy="62" rx="5" ry="1.5" fill="#6b2b22"/><path class="harm" d="M84 100 Q104 86 100 62" stroke="#e2b48a" stroke-width="8" stroke-linecap="round" fill="none"/></svg><div class="hv-cap" id="hvCap"></div></div>
     <div class="hv-ctl"><button type="button" class="btn ghost sm" id="hvPlay" aria-label="إيقاف مؤقت">⏸</button><div class="hv-dots" id="hvDots"></div></div>
   </div>
 </section>
@@ -600,7 +661,7 @@ details.secbox>summary .sc{position:absolute;inset-inline-start:12px}
 
 <div id="wbar" hidden></div>
 <div id="shop" hidden role="dialog" aria-modal="true"></div>
-<script type="application/json" id="okaz-def">{"v":1,"app":{"kicker":"سوق","title":"عكاظ","showStats":true,"footer":"","menuCols":1},"theme":{"stage":"#0f1b2e","stageHi":"#1f3453","tile":"#2b4f7a","tileHi":"#3f6fa3","tileLo":"#14263d","gold":"#f0d78c","goldDk":"#a8892b","brass":"#c9a24a","cream":"#eef3fa","ink":"#0f1b2e","mute":"#9fb3cc","red":"#d24134","teal":"#1fa077","font":"Cairo","fontTitle":"Cairo","planks":false,"customCss":"","radius":6,"btnScale":1,"logoScale":1},"home":[{"id":"b-start","type":"start","label":"ابدأ لعبة جديدة","style":"primary","visible":true},{"id":"b-mine","type":"mine","label":"أسئلتي ومقاطعي الصوتية","style":"ghost","visible":false},{"id":"b-sfx","type":"sfx","label":"الأصوات","style":"ghost","visible":true},{"id":"b-rules","type":"rules","label":"كيف تُلعب؟","style":"ghost","visible":true}],"pages":[],"game":{"points":[200,400,600],"timers":[30,45,60,90],"defTimer":45,"minCats":3,"maxCats":8,"helps":{"x2":true,"hint":true,"swap":true},"pause":true,"adjust":true,"adjustStep":100,"random":true,"endBtn":true,"teamNames":["الفريق الأول","الفريق الثاني"]},"labels":{"setupTitle":"تجهيز اللعبة","teamsLabel":"الفريقان","team1Label":"اسم الفريق الأول","team2Label":"اسم الفريق الثاني","timeLabel":"وقت السؤال","secLong":"ثانية","catsLabel":"اختر من {min} إلى {max} مجالات","selInfo":"المختار {n} من {max}","btnRand":"اختيار عشوائي","btnClear":"مسح","btnGo":"ابدأ","back":"رجوع","turn":"الدور على","legend":"يختار الفريق صاحب الدور خانة من عمود لونه","btnEnd":"إنهاء اللعبة","btnEndSure":"اضغط مرة أخرى للتأكيد","diff1":"سهل","diff2":"متوسط","diff3":"صعب جداً","helpX2":"نقاط ×٢","helpHint":"تلميح","helpSwap":"تبديل السؤال","pipX2":"×٢","pipHint":"تلميح","pipSwap":"تبديل","pause":"إيقاف","resume":"استئناف","reveal":"اكشف الجواب","who":"من أجاب إجابة صحيحة؟","none":"لا أحد","answer":"الجواب","timeUp":"انتهى الوقت","sec":"ث","endKicker":"انتهت الجولة","winner":"الفائز: ","tie":"تعادل","btnAgain":"جولة جديدة بنفس الفريقين","btnMenu":"القائمة الرئيسية","rulesTitle":"كيف تُلعب؟","mineTitle":"أسئلتي ومقاطعي","sfxTitle":"الأصوات","stats":"{total} سؤال مكتوب · {cats} مجالاً · مجالان بأسئلة لا تنتهي","statsNoTotal":"{cats} مجالاً"},"rules":["اختر ٣ إلى ٨ مجالات وسمِّ الفريقين. يحتاج الحكم إلى جهاز واحد فقط.","لكل فريق ثلاثة أسئلة في كل مجال: ٢٠٠ نقطة سهل، ٤٠٠ متوسط، ٦٠٠ صعب جداً.","يختار الفريق صاحب الدور خانة من عمود لونه، فيظهر السؤال ويبدأ العدّاد.","بعد الكشف عن الجواب يضغط الحكم على الفريق الذي أجاب صح لينال النقاط. إن أخطأ صاحب الدور وأجاب الفريق الآخر صح فالنقاط له.","لكل فريق مرة واحدة في اللعبة: مضاعفة النقاط، تلميح، وتبديل السؤال.","لا يتكرر سؤال على هذا الجهاز حتى تنتهي أسئلة المجال كلها. مجالا «حساب وذكاء» و«عواصم وأعلام» يولّدان سؤالاً جديداً في كل مرة.","إذا أخطأ الحكم أو سُجّلت نقاط بالغلط فأزرار + و − تحت نتيجة كل فريق تعدّلها."],"shop":{"enabled":true,"freeRounds":6,"priceEach":150,"currency":"ل.س","packs":[1,5,10],"whatsapp":"0980987721","countryCode":"963","pub":{"kty":"EC","crv":"P-256","x":"EeB7ryw0slvP5lnZ3vg6mUAZAF3TDtj0cF3qv2dKr18","y":"kWJZh7VGe-s3gBRR6z7w9KYQrXw1Uvquk2oa2-8vxG0"},"t":{"buyBtn":"اشترِ باقات","free":"جولة مجانية","bal":"رصيدك","rounds":"جولات","none":"لا جولات","welcomeTitle":"أهلاً بك في سوق عكاظ","welcomeText":"سجّل اسمك لتبدأ. ستحصل على جولة مجانية واحدة.","welcomeBtn":"ابدأ","namePh":"اسمك","wallTitle":"انتهت جولتك المجانية","wallText":"للاستمرار في اللعب، اشترِ باقة من الزر في أعلى الشاشة على اليسار.","shopTitle":"باقات الجولات","priceLine":"{n} جولة","contactText":"للشراء تواصل معنا عبر واتساب وأرسل رقم حسابك، وسنفعّل لك الباقة.","waBtn":"تواصل عبر واتساب","codeLabel":"لديك كود تفعيل؟","codeBtn":"فعّل","codePh":"الصق الكود هنا","okMsg":"تمت إضافة {n} جولة إلى رصيدك","badCode":"الكود غير صالح","usedCode":"هذا الكود مستخدم من قبل","otherAcct":"هذا الكود مخصص لحساب آخر","close":"إغلاق","acct":"رقم حسابك","copy":"نسخ","copied":"تم النسخ","waMsg":"مرحباً، أريد شراء {n} جولة ({price} {cur}). رقم حسابي: {id}","payTitle":"طريقة الدفع","payText":"1) تواصل معنا أولاً عبر واتساب.\n2) حوّل المبلغ عبر سيريتل كاش إلى الرقم: {num}\n3) أرسل لنا إثبات التحويل مع رقم حسابك، وسنرسل لك كود التفعيل.","pick":"اختر الباقة","total":"المبلغ"},"syriatel":"0980987721","barPos":"tl"},"notes":{"home":"","setup":"","board":"","q":"","end":"","rules":""},"tournaments":[]}</script>
+<script type="application/json" id="okaz-def">{"v":1,"app":{"kicker":"سوق","title":"عكاظ","showStats":true,"footer":"","menuCols":1},"theme":{"stage":"#0f1b2e","stageHi":"#1f3453","tile":"#2b4f7a","tileHi":"#3f6fa3","tileLo":"#14263d","gold":"#f0d78c","goldDk":"#a8892b","brass":"#c9a24a","cream":"#eef3fa","ink":"#0f1b2e","mute":"#9fb3cc","red":"#d24134","teal":"#1fa077","font":"Cairo","fontTitle":"Cairo","planks":false,"customCss":"","radius":6,"btnScale":1,"logoScale":1},"home":[{"id":"b-start","type":"start","label":"ابدأ لعبة جديدة","style":"primary","visible":true},{"id":"b-mine","type":"mine","label":"أسئلتي ومقاطعي الصوتية","style":"ghost","visible":false},{"id":"b-sfx","type":"sfx","label":"الأصوات","style":"ghost","visible":true},{"id":"b-rules","type":"rules","label":"كيف تُلعب؟","style":"ghost","visible":true}],"pages":[],"game":{"points":[200,400,600],"timers":[30,45,60,90],"defTimer":45,"minCats":3,"maxCats":8,"helps":{"x2":true,"hint":true,"swap":true},"pause":true,"adjust":true,"adjustStep":100,"random":true,"endBtn":true,"teamNames":["الفريق الأول","الفريق الثاني"]},"labels":{"setupTitle":"تجهيز اللعبة","teamsLabel":"الفريقان","team1Label":"اسم الفريق الأول","team2Label":"اسم الفريق الثاني","timeLabel":"وقت السؤال","secLong":"ثانية","catsLabel":"اختر من {min} إلى {max} مجالات","selInfo":"المختار {n} من {max}","btnRand":"اختيار عشوائي","btnClear":"مسح","btnGo":"ابدأ","back":"رجوع","turn":"الدور على","legend":"يختار الفريق صاحب الدور خانة من عمود لونه","btnEnd":"إنهاء اللعبة","btnEndSure":"اضغط مرة أخرى للتأكيد","diff1":"سهل","diff2":"متوسط","diff3":"صعب جداً","helpX2":"نقاط ×٢","helpHint":"تلميح","helpSwap":"تبديل السؤال","pipX2":"×٢","pipHint":"تلميح","pipSwap":"تبديل","pause":"إيقاف","resume":"استئناف","reveal":"اكشف الجواب","who":"من أجاب إجابة صحيحة؟","none":"لا أحد","answer":"الجواب","timeUp":"انتهى الوقت","sec":"ث","endKicker":"انتهت الجولة","winner":"الفائز: ","tie":"تعادل","btnAgain":"جولة جديدة بنفس الفريقين","btnMenu":"القائمة الرئيسية","rulesTitle":"كيف تُلعب؟","mineTitle":"أسئلتي ومقاطعي","sfxTitle":"الأصوات","stats":"{total} سؤال مكتوب · {cats} مجالاً · مجالان بأسئلة لا تنتهي","statsNoTotal":"{cats} مجالاً"},"rules":["اختر ٣ إلى ٨ مجالات وسمِّ الفريقين. يحتاج الحكم إلى جهاز واحد فقط.","لكل فريق ثلاثة أسئلة في كل مجال: ٢٠٠ نقطة سهل، ٤٠٠ متوسط، ٦٠٠ صعب جداً.","يختار الفريق صاحب الدور خانة من عمود لونه، فيظهر السؤال ويبدأ العدّاد.","بعد الكشف عن الجواب يضغط الحكم على الفريق الذي أجاب صح لينال النقاط. إن أخطأ صاحب الدور وأجاب الفريق الآخر صح فالنقاط له.","لكل فريق مرة واحدة في اللعبة: مضاعفة النقاط، تلميح، وتبديل السؤال.","لا يتكرر سؤال على هذا الجهاز حتى تنتهي أسئلة المجال كلها. مجالا «حساب وذكاء» و«عواصم وأعلام» يولّدان سؤالاً جديداً في كل مرة.","إذا أخطأ الحكم أو سُجّلت نقاط بالغلط فأزرار + و − تحت نتيجة كل فريق تعدّلها."],"shop":{"enabled":true,"freeRounds":6,"priceEach":150,"currency":"ل.س","packs":[1,5,10],"whatsapp":"0980987721","countryCode":"963","pub":{"kty":"EC","crv":"P-256","x":"EeB7ryw0slvP5lnZ3vg6mUAZAF3TDtj0cF3qv2dKr18","y":"kWJZh7VGe-s3gBRR6z7w9KYQrXw1Uvquk2oa2-8vxG0"},"t":{"buyBtn":"اشترِ باقات","free":"جولة مجانية","bal":"رصيدك","rounds":"جولات","none":"لا جولات","welcomeTitle":"أهلاً بك في سوق عكاظ","welcomeText":"سجّل اسمك لتبدأ. ستحصل على جولة مجانية واحدة.","welcomeBtn":"ابدأ","namePh":"اسمك","wallTitle":"انتهت جولتك المجانية","wallText":"للاستمرار في اللعب، اشترِ باقة من الزر في أعلى الشاشة على اليسار.","shopTitle":"باقات الجولات","priceLine":"{n} جولة","contactText":"للشراء تواصل معنا عبر واتساب وأرسل رقم حسابك، وسنفعّل لك الباقة.","waBtn":"تواصل عبر واتساب","codeLabel":"لديك كود تفعيل؟","codeBtn":"فعّل","codePh":"الصق الكود هنا","okMsg":"تمت إضافة {n} جولة إلى رصيدك","badCode":"الكود غير صالح","usedCode":"هذا الكود مستخدم من قبل","otherAcct":"هذا الكود مخصص لحساب آخر","close":"إغلاق","acct":"رقم حسابك","copy":"نسخ","copied":"تم النسخ","waMsg":"مرحباً، أريد شراء {n} جولة ({price} {cur}). رقم حسابي: {id}","payTitle":"طريقة الدفع","payText":"1) تواصل معنا أولاً عبر واتساب.\n2) حوّل المبلغ عبر سيريتل كاش إلى الرقم: {num}\n3) أرسل لنا إثبات التحويل مع رقم حسابك، وسنرسل لك كود التفعيل.","pick":"اختر الباقة","total":"المبلغ"},"syriatel":"0980987721","barPos":"tl"},"notes":{"home":"","setup":"","board":"","q":"","end":"","rules":""},"tournaments":[],"intro":{"on":true,"bg1":"#1f3453","bg2":"#0f1b2e","gold":"#f0d78c","goldDk":"#a8892b","text":"#eef3fa","robeA":"#2b4f7a","robeB":"#3f6fa3","moon":"#f0d78c","who1":"المتنبي","verse1":"الخيلُ والليلُ والبيداءُ تعرفني … والسيفُ والرمحُ والقرطاسُ والقلمُ","who2":"عنترة","verse2":"هل غادرَ الشعراءُ من متردَّمِ … أم هل عرفتَ الدارَ بعدَ توهُّمِ"}}</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>
 (function(){
@@ -817,6 +878,7 @@ function demo(sc){
   if(sc==='home'){show('s-home');return}
   if(sc==='setup'){buildSetup();show('s-setup');return}
   if(sc==='rules'){show('s-rules');return}
+  if(sc==='intro'){show('s-home');playIntro(true);return}
   ensureDemo();
   if(sc==='board'){G.cur=null;renderBoard();show('s-board')}
   else if(sc==='q'){openQ(0,1,G.turn)}
@@ -1050,31 +1112,41 @@ function resetGame(names){
 
 
 /* ---------- intro ---------- */
-function playIntro(){
-  const I=document.getElementById('intro');if(!I||window.parent!==window||(CFG.app&&CFG.app.intro===false))return;
-  $('#iK').textContent=(CFG.app&&CFG.app.kicker)||'سوق';$('#iT').textContent=(CFG.app&&CFG.app.title)||'عكاظ';$('#iF1').textContent=((CFG.app&&CFG.app.kicker)||'')+' '+((CFG.app&&CFG.app.title)||'');
+function playIntro(force){
+  const I=document.getElementById('intro'),C=CFG.intro||{};if(!I||(!force&&window.parent!==window)||C.on===false)return;
+  if(I.dataset.run){return}I.dataset.run='1';
+  const map={bg1:'--ib1',bg2:'--ib2',gold:'--ig',goldDk:'--igd',text:'--ic',robeA:'--ir1',robeB:'--ir2',moon:'--im'};
+  Object.keys(map).forEach(k=>{if(/^#[0-9a-f]{3,8}$/i.test(C[k]||''))I.style.setProperty(map[k],C[k])});
+  const A=CFG.app||{},K=A.kicker||'سوق',Tt=A.title||'عكاظ';
+  $('#iK').textContent=K;$('#iT').textContent=Tt;$('#iF1').textContent=K+' '+Tt;
+  $('#iW1').textContent=C.who1||'';$('#iV1').textContent=C.verse1||'';$('#iW2').textContent=C.who2||'';$('#iV2').textContent=C.verse2||'';
   const s1=I.querySelector('.s1'),s2=I.querySelector('.s2'),fr=I.querySelector('.iframe'),T=[];
-  let done=false;const end=()=>{if(done)return;done=true;T.forEach(clearTimeout);I.classList.add('out');setTimeout(()=>{I.hidden=true},800)};
+  I.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));I.classList.remove('out');
+  let done=false;const end=()=>{if(done)return;done=true;T.forEach(clearTimeout);I.classList.add('out');setTimeout(()=>{I.hidden=true;delete I.dataset.run},800)};
   I.hidden=false;s1.classList.add('on');
-  T.push(setTimeout(()=>{s1.classList.remove('on');s2.classList.add('on')},3400));
-  T.push(setTimeout(()=>{s2.classList.remove('on');fr.classList.add('on')},7600));
-  T.push(setTimeout(end,8900));
+  T.push(setTimeout(()=>{s1.classList.remove('on');s2.classList.add('on')},4300));
+  T.push(setTimeout(()=>{s2.classList.remove('on');fr.classList.add('on')},9000));
+  T.push(setTimeout(end,10300));
   $('#iSkip').onclick=end;
 }
-
 /* ---------- how-to animation ---------- */
-const HOW=['١) اختاروا المجالات: كل فريق يختار ما يحب من المجالات.','٢) اللوحة فيها ٢٠٠ و٤٠٠ و٦٠٠ نقطة، وكلما زادت النقاط صعب السؤال.','٣) تُفتح البطاقة ويبدأ العدّ التنازلي: أجب قبل أن ينتهي الوقت.','٤) اكشف الجواب، فإن كان صحيحاً أخذ الفريق النقاط.','٥) اضغط «تدبيل النقاط» قبل اختيار السؤال فتتضاعف نقاطه.','٦) في النهاية يفوز الفريق صاحب أعلى نقاط!'];
+const HOW=['أهلاً فيكن! أنتو فريقين، اقعدوا قبالة بعض واختاروا المجالات اللي بتحبوها.','هي اللوحة: ٢٠٠ للسهل، ٤٠٠ للمتوسط، و٦٠٠ للصعب. واللي دوره بيختار الخانة.','انفتح السؤال! الوقت عم يعدّ، جاوبوا قبل ما يخلص.','اكشفوا الجواب، وإذا كان صح الفريق بياخد النقاط.','وإذا بدكم تضاعفوا نقاطكم، دوسوا زر التدبيل قبل ما تختاروا السؤال.','وبالآخر، الفريق اللي معه نقاط أكتر هو البطل! يلا نلعب؟'];
+let hvTy=null;
+function hvSay(t){
+  clearInterval(hvTy);const c=$('#hvCap'),h=document.querySelector('.host');let n=0;c.textContent='';h&&h.classList.add('talk');
+  hvTy=setInterval(()=>{n++;c.textContent=t.slice(0,n);if(n>=t.length){clearInterval(hvTy);h&&h.classList.remove('talk')}},38);
+}
 let hvI=-1,hvT=null,hvPaused=false;
 function hvGo(i){
   const sc=$$('#hv .sc');if(!sc.length)return;hvI=(i+sc.length)%sc.length;
   sc.forEach((x,k)=>{x.classList.remove('on');if(k===hvI){void x.offsetWidth;x.classList.add('on')}});
-  $('#hvCap').textContent=HOW[hvI];
+  hvSay(HOW[hvI]);
   $$('#hvDots i').forEach((d,k)=>d.classList.toggle('on',k===hvI));
 }
-function hvStop(){clearInterval(hvT);hvT=null}
+function hvStop(){clearInterval(hvT);hvT=null;clearInterval(hvTy)}
 function hvStart(){
   const d=$('#hvDots');if(d&&!d.children.length)d.innerHTML=HOW.map((_,k)=>'<i data-hv="'+k+'"></i>').join('');
-  hvStop();hvPaused=false;$('#hvPlay').textContent='⏸';hvGo(0);hvT=setInterval(()=>{if(!hvPaused)hvGo(hvI+1)},4200);
+  hvStop();hvPaused=false;$('#hvPlay').textContent='⏸';hvGo(0);hvT=setInterval(()=>{if(!hvPaused)hvGo(hvI+1)},6200);
 }
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-hv]');if(d){hvGo(+d.dataset.hv);return}
