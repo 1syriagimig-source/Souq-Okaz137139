@@ -1,6 +1,7 @@
 {
  "app": {
-  "showStats": false
+  "showStats": false,
+  "footer": ":made by\nH.A\nJ.i\nThanks for: i.H"
  },
  "theme": {
   "stage": "#a69a83",
@@ -13,7 +14,7 @@
   "brass": "#000000",
   "cream": "#f4efe2",
   "ink": "#0e0e0e",
-  "mute": "#a89f8a",
+  "mute": "#000000",
   "red": "#e0574a",
   "teal": "#3fbf9a",
   "planks": true
