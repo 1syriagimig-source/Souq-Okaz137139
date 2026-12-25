@@ -19,22 +19,6 @@
   "teal": "#3fbf9a",
   "planks": true
  },
- "tournaments": [
-  {
-   "id": "tmy2vr4xy",
-   "name": "بطولة جديدة",
-   "desc": "",
-   "fee": 100,
-   "start": "",
-   "end": "",
-   "prize": "",
-   "rules": [],
-   "cats": [],
-   "time": 45,
-   "attempts": 1,
-   "status": "open"
-  }
- ],
  "intro": {
   "bg1": "#1f3453",
   "bg2": "#0f1b2e",
