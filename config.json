@@ -1,6 +1,7 @@
 {
  "app": {
-  "showStats": false
+  "showStats": false,
+  "footer": ":Made by\nH.A\nJ.i\nThanks for: i.H"
  },
  "theme": {
   "stage": "#e3cd9f",
