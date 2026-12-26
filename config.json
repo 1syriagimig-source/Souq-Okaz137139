@@ -4,7 +4,7 @@
   "footer": ":Made by\nH.A\nJ.i\nThanks for: i.H"
  },
  "theme": {
-  "stage": "#8f8974",
+  "stage": "#decaa6",
   "stageHi": "#1d1d1d",
   "tile": "#2b2b2b",
   "tileHi": "#3d3d3d",
@@ -18,5 +18,15 @@
   "red": "#e0574a",
   "teal": "#3fbf9a",
   "planks": true
+ },
+ "intro": {
+  "speed": 420,
+  "anim": "slide",
+  "flash": false,
+  "fit": "contain",
+  "shade": 56,
+  "mosaicMs": 700,
+  "count": 10,
+  "capPos": "center"
  }
 }
