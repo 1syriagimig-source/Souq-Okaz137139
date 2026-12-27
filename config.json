@@ -20,5 +20,8 @@
   "planks": true,
   "radius": 15,
   "logoScale": 0.8
+ },
+ "shop": {
+  "freeRounds": 1
  }
 }
