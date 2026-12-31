@@ -21,6 +21,9 @@
   "radius": 15,
   "logoScale": 0.8
  },
+ "game": {
+  "maxCats": 12
+ },
  "shop": {
   "freeRounds": 1
  }
